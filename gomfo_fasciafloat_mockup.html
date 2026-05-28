@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FasciaFloat™ — Mockup for GoMFO team review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.5.0/dist/tabler-icons.min.css">
+<style>
+  :root {
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: 'Fraunces', Georgia, serif;
+
+    /* Warm charcoal system — replaces pure black everywhere */
+    --text-primary: #2a2520;
+    --text-secondary: #6b635a;
+    --text-tertiary: #9a9088;
+    --border-tertiary: rgba(42, 37, 32, 0.10);
+    --border-secondary: rgba(42, 37, 32, 0.22);
+
+    /* Cream backgrounds — three steps of warmth */
+    --bg-page: #f8f5ee;
+    --bg-cream: #f3eee2;
+    --bg-cream-deep: #ebe4d2;
+    --bg-sand: #f6f2e8;
+
+    /* CLAY — the single hero accent, doing all the eyebrow/icon/number work */
+    --clay: #d9482a;
+    --clay-deep: #a8351e;
+    --clay-soft: #f4b8a4;
+    --clay-bg: #fce8e0;
+
+    /* FOREST — reserved strictly for verified/safe/HSA signals */
+    --forest: #3d6b4f;
+    --forest-deep: #294a36;
+    --forest-bg: #e3eddc;
+
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--text-primary);
+    background: var(--bg-page);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page-wrap { max-width: 1200px; margin: 0 auto; background: white; }
+
+  /* Reusable */
+  .eyebrow {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    font-weight: 500;
+  }
+  h1, h2, h3 { font-family: var(--font-serif); font-weight: 500; margin: 0; letter-spacing: -0.5px; }
+  button { font-family: inherit; cursor: pointer; }
+  input { font-family: inherit; }
+
+  /* Image placeholder styling */
+  .img-placeholder {
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,0.45); font-size: 11px; text-align: center; padding: 16px;
+    font-style: italic;
+  }
+  .img-placeholder.dark { color: rgba(255,255,255,0.5); }
+
+  /* TOP BAR */
+  .top-bar {
+    background: #2a2520; color: #f5f5f5; padding: 9px 24px;
+    font-size: 11px; display: flex; justify-content: center; gap: 22px; align-items: center;
+  }
+  .top-bar .sep { opacity: 0.35; }
+  .top-bar i { font-size: 13px; vertical-align: -2px; margin-right: 4px; }
+
+  /* NAV */
+  .nav {
+    background: white; padding: 18px 24px;
+    border-bottom: 0.5px solid var(--border-tertiary);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-left { display: flex; gap: 22px; font-size: 13px; }
+  .nav-left span { cursor: pointer; }
+  .logo { font-family: var(--font-serif); font-size: 24px; font-weight: 500; letter-spacing: -1px; }
+  .nav-right { display: flex; gap: 16px; font-size: 16px; align-items: center; }
+  .nav-right input {
+    background: #f1efe8; border: none; padding: 7px 14px;
+    border-radius: var(--radius-md); font-size: 12px; width: 160px;
+  }
+
+  /* BREADCRUMB */
+  .crumb {
+    background: white; padding: 14px 24px;
+    font-size: 11px; color: var(--text-tertiary);
+    border-bottom: 0.5px solid var(--border-tertiary);
+  }
+
+  /* HERO */
+  .hero {
+    background: white; padding: 40px 24px;
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px;
+  }
+
+  /* Image gallery */
+  .gallery-main {
+    background: linear-gradient(135deg, #3a342e, #1f1a16);
+    border-radius: var(--radius-lg); aspect-ratio: 1;
+    position: relative; overflow: hidden;
+  }
+  .gallery-main .badge-top {
+    position: absolute; top: 14px; left: 14px;
+    background: white; padding: 6px 12px; border-radius: 999px;
+    font-size: 11px; font-weight: 500; color: var(--text-primary);
+  }
+  .gallery-main .badge-top i { color: var(--clay); font-size: 13px; vertical-align: -2px; }
+  .gallery-main .badge-bottom {
+    position: absolute; bottom: 14px; right: 14px;
+    background: rgba(255,255,255,0.95); padding: 7px 12px;
+    border-radius: 999px; font-size: 11px;
+  }
+  .gallery-thumbs {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px;
+  }
+  .thumb {
+    aspect-ratio: 1; border-radius: var(--radius-md);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.6); font-size: 9px;
+  }
+  .thumb.active { border: 2px solid var(--text-primary); }
+
+  /* Buy box */
+  .buy-meta {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 10px;
+  }
+  .buy-meta .eyebrow { color: var(--clay); }
+  .buy-meta .sep { color: var(--text-tertiary); }
+  .buy-meta .meta-customers { font-size: 11px; color: var(--text-secondary); }
+
+  .buy-title { font-size: 40px; line-height: 1.05; margin-bottom: 8px; letter-spacing: -1.5px; }
+  .buy-sub { font-size: 15px; color: var(--text-secondary); margin: 0 0 22px; line-height: 1.55; }
+
+  .price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  .price { font-size: 32px; font-weight: 500; }
+  .price-sub { font-size: 13px; color: var(--text-secondary); }
+  .price-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 26px; font-size: 12px; }
+  .pill-hsa {
+    background: var(--forest-bg); color: #294a36;
+    padding: 4px 10px; border-radius: var(--radius-md); font-weight: 500;
+  }
+  .pill-hsa i { font-size: 12px; vertical-align: -1px; }
+  .price-meta .note { color: var(--text-secondary); }
+
+  /* Progress chips */
+  .progress {
+    display: flex; gap: 6px; margin-bottom: 16px; font-size: 11px;
+  }
+  .progress .chip {
+    padding: 5px 12px; border-radius: 999px; font-weight: 500;
+  }
+  .progress .chip.active { background: #2a2520; color: white; }
+  .progress .chip.next { background: var(--bg-cream); color: var(--text-secondary); }
+
+  /* Form */
+  .form-section { margin-bottom: 16px; }
+  .form-label-row {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+  }
+  .form-label { font-size: 11px; color: var(--text-secondary); letter-spacing: 0.5px; }
+  .form-link { font-size: 11px; color: var(--text-primary); text-decoration: underline; cursor: pointer; }
+
+  .gender-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+  .gender-opt {
+    border: 0.5px solid var(--border-secondary);
+    padding: 11px; border-radius: var(--radius-md);
+    text-align: center; font-size: 13px; color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .gender-opt.selected {
+    border: 1.5px solid var(--text-primary);
+    background: var(--bg-sand);
+    color: var(--text-primary); font-weight: 500;
+  }
+  .gender-opt i { font-size: 14px; vertical-align: -2px; margin-right: 4px; }
+
+  .size-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .size-opt {
+    border: 0.5px solid var(--border-secondary);
+    padding: 9px 4px; border-radius: var(--radius-md);
+    text-align: center; font-size: 12px;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .size-opt.selected {
+    border: 1.5px solid var(--text-primary);
+    background: var(--bg-sand); font-weight: 500;
+  }
+  .size-opt.more { color: var(--text-tertiary); font-size: 11px; }
+
+  /* The scan box — hero of the order flow */
+  .scan-box {
+    background: #f5e4d8;
+    border: 1.5px solid var(--clay);
+    border-radius: var(--radius-lg);
+    padding: 20px; margin-bottom: 14px; position: relative;
+  }
+  .scan-box-label {
+    position: absolute; top: -10px; left: 18px;
+    background: var(--clay); color: white;
+    font-size: 10px; padding: 4px 12px;
+    border-radius: 999px; font-weight: 500; letter-spacing: 0.5px;
+  }
+  .scan-row { display: flex; gap: 16px; align-items: center; }
+  .scan-phones { display: flex; gap: 5px; flex-shrink: 0; }
+  .scan-phone {
+    width: 52px; height: 70px;
+    background: linear-gradient(180deg, #d4c8b4, #8a7e6a);
+    border-radius: 7px; border: 3px solid var(--text-primary);
+    position: relative;
+  }
+  .scan-phone::after {
+    content: ''; position: absolute; inset: 4px;
+    border: 1px dashed rgba(255,255,255,0.6); border-radius: 3px;
+  }
+  .scan-text { flex: 1; }
+  .scan-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+  .scan-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.5; }
+  .scan-btn {
+    width: 100%; margin-top: 16px;
+    background: #2a2520; color: white;
+    border: none; padding: 14px;
+    border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .scan-btn:hover { background: #2a2a2a; }
+  .scan-btn i { font-size: 16px; vertical-align: -2px; margin-right: 6px; }
+  .scan-footnote {
+    text-align: center; font-size: 10px;
+    color: var(--text-tertiary); margin-top: 10px;
+  }
+
+  /* Escape hatch */
+  .escape {
+    border: 0.5px solid var(--border-tertiary);
+    border-radius: var(--radius-md);
+    padding: 12px 14px; margin-bottom: 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer;
+  }
+  .escape-text { font-size: 12px; color: var(--text-secondary); }
+  .escape-text u { color: var(--text-primary); text-decoration: underline; cursor: pointer; }
+
+  /* Trust micro-strip */
+  .micro-trust {
+    display: flex; justify-content: space-around;
+    padding: 14px 0;
+    border-top: 0.5px solid var(--border-tertiary);
+    border-bottom: 0.5px solid var(--border-tertiary);
+    margin-bottom: 14px;
+    font-size: 10px; color: var(--text-secondary); text-align: center;
+  }
+  .micro-trust i {
+    font-size: 14px; color: var(--clay);
+    display: block; margin-bottom: 3px;
+  }
+
+  /* Delivery */
+  .delivery {
+    background: var(--bg-cream); padding: 12px 14px;
+    border-radius: var(--radius-md); font-size: 12px;
+  }
+  .delivery i { font-size: 16px; color: var(--text-primary); vertical-align: -3px; margin-right: 7px; }
+  .delivery b { font-weight: 500; }
+
+  /* TRUST STRIP — wide */
+  .trust-strip {
+    background: var(--bg-sand); padding: 26px 24px;
+    border-top: 0.5px solid var(--border-tertiary);
+    border-bottom: 0.5px solid var(--border-tertiary);
+    display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px;
+  }
+  .trust-item { text-align: center; }
+  .trust-item i { font-size: 24px; color: var(--clay); }
+  .trust-item .label { font-size: 12px; font-weight: 500; margin-top: 8px; }
+  .trust-item .sub { font-size: 10px; color: var(--text-secondary); line-height: 1.4; margin-top: 3px; }
+
+  /* PAIN STORY split */
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; background: white; }
+  .split-img-warm {
+    background: linear-gradient(135deg, #4a3a2e 0%, #2a221a 60%, #1a1410 100%);
+    position: relative;
+  }
+  .split-img-warm .caption {
+    position: absolute; top: 18px; left: 18px;
+    background: rgba(255,255,255,0.92); padding: 5px 12px;
+    border-radius: 999px; font-size: 10px;
+    font-family: var(--font-serif); font-style: italic; color: #5c4530;
+  }
+  .split-img-warm .placeholder-text {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.55); font-size: 12px; text-align: center; padding: 24px;
+    font-style: italic;
+  }
+  .split-content { display: flex; align-items: center; padding: 56px 48px; }
+  .split-content .eyebrow { color: var(--clay); margin-bottom: 16px; display: block; }
+  .split-content h2 { font-size: 30px; line-height: 1.15; margin-bottom: 20px; }
+  .split-content p { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 0; }
+  .split-content p b { color: var(--text-primary); font-weight: 500; }
+
+  /* SCAN BUILD WALK */
+  .sbw {
+    background: var(--bg-cream); padding: 64px 24px;
+  }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head .eyebrow { color: var(--clay); margin-bottom: 16px; display: inline-block; }
+  .section-head h2 { font-size: 34px; margin-bottom: 10px; }
+  .section-head p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+  .sbw-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+  .sbw-card {
+    background: white; border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .sbw-card:hover { transform: translateY(-2px); }
+  .sbw-img {
+    aspect-ratio: 5/4; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(0,0,0,0.5); font-size: 11px; text-align: center; padding: 18px;
+    font-style: italic;
+  }
+  .sbw-img.scan { background: linear-gradient(160deg, #e8dcc4, #c4ad8a 50%, #8a7058); }
+  .sbw-img.build { background: linear-gradient(160deg, #4a4239, #2a2520); color: rgba(255,255,255,0.55); }
+  .sbw-img.walk { background: linear-gradient(160deg, #d4e0c8, #8a9e7a 60%, #5c6e48); color: rgba(255,255,255,0.65); }
+  .sbw-step {
+    position: absolute; top: 14px; left: 14px;
+    background: white; padding: 5px 12px; border-radius: 999px;
+    font-size: 10px; font-weight: 500; color: var(--clay);
+    letter-spacing: 1px; font-style: normal;
+  }
+  .sbw-body { padding: 22px; }
+  .sbw-body h3 { font-size: 24px; margin-bottom: 8px; }
+  .sbw-body p { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin: 0 0 14px; }
+  .sbw-meta { font-size: 11px; color: var(--clay); font-weight: 500; }
+  .sbw-meta i { font-size: 13px; vertical-align: -2px; margin-right: 5px; }
+
+  /* DR ROOT */
+  .root {
+    background: white; padding: 64px 24px;
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 48px; align-items: center;
+  }
+  .root-img {
+    aspect-ratio: 4/5; border-radius: var(--radius-lg);
+    background: linear-gradient(135deg, #8a7858, #5c4d3a 50%, #3a2e22);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.55); font-size: 12px; text-align: center; padding: 20px;
+    font-style: italic;
+  }
+  .root-caption {
+    position: absolute; bottom: 18px; left: 18px;
+    background: rgba(248,240,220,0.95); padding: 7px 13px;
+    border-radius: var(--radius-md); font-size: 10px;
+    font-family: var(--font-serif); font-style: italic; color: #5c4530;
+  }
+  .root-content .eyebrow { color: var(--clay); margin-bottom: 16px; display: block; }
+  .root-content h2 { font-size: 32px; line-height: 1.15; margin-bottom: 20px; }
+  .root-content p { font-size: 14px; line-height: 1.8; color: var(--text-secondary); margin: 0 0 16px; }
+  .root-stats {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+    padding-top: 20px; margin-top: 6px;
+    border-top: 0.5px solid var(--border-tertiary);
+  }
+  .root-stat .num {
+    font-family: var(--font-serif); font-size: 28px;
+    font-weight: 500; color: var(--clay);
+  }
+  .root-stat .lbl { font-size: 11px; color: var(--text-secondary); line-height: 1.4; }
+
+  /* CLINICAL — light editorial (was dark, now matches brand) */
+  .clinical {
+    background: var(--bg-page);
+    padding: 80px 24px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+  }
+  .clinical .eyebrow { color: var(--clay); margin-bottom: 16px; display: block; }
+  .clinical h2 { font-size: 32px; line-height: 1.15; color: var(--text-primary); margin-bottom: 20px; }
+  .clinical .lead { font-size: 15px; line-height: 1.75; color: var(--text-secondary); margin: 0 0 30px; }
+  .clinical-diagram {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: 36px; aspect-ratio: 4/3;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--text-tertiary); font-size: 12px; text-align: center;
+    font-style: italic;
+    border: 0.5px solid var(--border-tertiary);
+  }
+  .clinical-list { display: flex; flex-direction: column; gap: 4px; }
+  .clinical-item {
+    padding: 24px 0;
+    display: flex; gap: 20px; align-items: start;
+    border-bottom: 0.5px solid var(--border-tertiary);
+  }
+  .clinical-item:last-child { border-bottom: none; }
+  .clinical-num {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--clay);
+    font-weight: 500;
+    flex-shrink: 0;
+    line-height: 1;
+    width: 32px;
+  }
+  .clinical-item h4 { font-size: 16px; font-weight: 500; margin: 0 0 6px; font-family: var(--font-sans); letter-spacing: 0; color: var(--text-primary); }
+  .clinical-item p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin: 0; }
+
+  /* MFO DIFFERENCE */
+  .mfo {
+    background: white; padding: 64px 24px;
+  }
+  .mfo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .mfo-card {
+    background: var(--bg-sand); padding: 24px;
+    border-radius: var(--radius-lg);
+  }
+  .mfo-card i { font-size: 28px; color: var(--clay); }
+  .mfo-card .lbl { font-size: 14px; font-weight: 500; margin: 14px 0 7px; }
+  .mfo-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.65; margin: 0; }
+
+  /* FOR / NOT FOR */
+  .fitcheck {
+    background: var(--bg-cream); padding: 64px 24px;
+  }
+  .fitcheck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .fitcheck-card {
+    background: white; padding: 26px;
+    border-radius: var(--radius-lg);
+  }
+  .fitcheck-card.good { border-top: 3px solid var(--forest); }
+  .fitcheck-card.warn { border-top: 3px solid var(--clay); }
+  .fitcheck-card .head {
+    font-size: 13px; font-weight: 500;
+    margin-bottom: 16px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+  .fitcheck-card.good .head { color: var(--forest-deep); }
+  .fitcheck-card.warn .head { color: var(--clay-deep); }
+  .fitcheck-list { display: flex; flex-direction: column; gap: 11px; font-size: 13px; }
+  .fitcheck-item { display: flex; gap: 10px; align-items: start; }
+  .fitcheck-item i { font-size: 14px; margin-top: 3px; flex-shrink: 0; }
+  .fitcheck-card.good i { color: var(--forest); }
+  .fitcheck-card.warn i { color: var(--clay); }
+  .quiz-link {
+    text-align: center; margin-top: 26px; font-size: 12px; color: var(--text-secondary);
+  }
+  .quiz-link u { color: var(--text-primary); font-weight: 500; text-decoration: underline; cursor: pointer; }
+
+  /* REVIEWS */
+  .reviews {
+    background: white; padding: 64px 24px;
+  }
+  .reviews-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .review-card {
+    background: var(--bg-sand); border-radius: var(--radius-lg); padding: 20px;
+  }
+  .review-stars { color: var(--clay); font-size: 13px; margin-bottom: 10px; }
+  .review-quote { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+  .review-body { font-size: 12px; color: var(--text-secondary); line-height: 1.65; margin: 0; }
+  .review-author {
+    display: flex; align-items: center; gap: 9px;
+    margin-top: 14px; padding-top: 14px;
+    border-top: 0.5px solid var(--border-tertiary);
+  }
+  .review-avatar {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; color: white; font-weight: 500;
+  }
+  .review-name { font-size: 11px; color: var(--text-tertiary); }
+  .reviews-cta { text-align: center; margin-top: 22px; }
+  .reviews-cta button {
+    background: transparent; border: 1px solid var(--text-primary);
+    padding: 11px 24px; border-radius: var(--radius-md); font-size: 13px;
+  }
+
+  /* FAQ */
+  .faq {
+    background: var(--bg-cream); padding: 64px 24px;
+  }
+  .faq-list { max-width: 660px; margin: 0 auto; }
+  .faq-item {
+    background: white; border-radius: var(--radius-md);
+    padding: 20px 22px; margin-bottom: 8px;
+  }
+  .faq-q { display: flex; justify-content: space-between; align-items: center; }
+  .faq-q .q { font-size: 14px; font-weight: 500; }
+  .faq-q i { font-size: 16px; color: var(--text-tertiary); }
+  .faq-a {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.8;
+    margin-top: 12px;
+  }
+
+  /* FINAL CTA */
+  .final-cta {
+    background: linear-gradient(135deg, #e8dcc4, #e0d4b8);
+    padding: 80px 24px; text-align: center;
+  }
+  .final-cta > i { font-size: 56px; color: var(--text-primary); }
+  .final-cta .eyebrow { color: var(--clay); margin: 16px 0; display: inline-block; }
+  .final-cta h2 { font-size: 40px; line-height: 1.1; margin-bottom: 18px; letter-spacing: -1px; }
+  .final-cta p { font-size: 15px; color: var(--text-secondary); max-width: 540px; margin: 0 auto 32px; line-height: 1.75; }
+  .final-cta button {
+    background: #2a2520; color: white; border: none;
+    padding: 17px 38px; border-radius: var(--radius-md);
+    font-size: 14px; font-weight: 500; letter-spacing: 0.4px;
+  }
+  .final-cta button i { font-size: 18px; vertical-align: -3px; margin-right: 9px; }
+  .final-cta .note { font-size: 12px; color: var(--text-secondary); margin-top: 16px; }
+
+  /* STICKY BAR */
+  .sticky {
+    background: white; padding: 14px 24px;
+    border-top: 0.5px solid var(--border-tertiary);
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    position: sticky; bottom: 0; z-index: 10;
+    box-shadow: 0 -4px 12px rgba(0,0,0,0.04);
+  }
+  .sticky-left { display: flex; align-items: center; gap: 12px; }
+  .sticky-img {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, #3a342e, #1f1a16);
+    border-radius: var(--radius-md);
+  }
+  .sticky-name { font-weight: 500; }
+  .sticky-meta { font-size: 11px; color: var(--text-secondary); }
+  .sticky button {
+    background: #2a2520; color: white; border: none;
+    padding: 12px 22px; border-radius: var(--radius-md);
+    font-size: 13px; font-weight: 500;
+  }
+  .sticky button i { font-size: 14px; vertical-align: -2px; margin-right: 6px; }
+
+  /* Designer notes overlay (toggleable) */
+  .notes-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 100;
+    background: #2a2520; color: white;
+    padding: 8px 14px; border-radius: 999px;
+    font-size: 12px; cursor: pointer; border: none;
+    font-family: inherit; font-weight: 500;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+  }
+  .notes-overlay {
+    position: fixed; top: 0; right: -440px; width: 420px; height: 100vh;
+    background: #f6f1e6; border-left: 0.5px solid var(--border-secondary);
+    padding: 70px 28px 28px; overflow-y: auto;
+    transition: right 0.3s ease;
+    z-index: 99; font-size: 13px; line-height: 1.65;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.08);
+  }
+  .notes-overlay.open { right: 0; }
+  .notes-overlay h3 {
+    font-family: var(--font-serif); font-size: 18px;
+    margin-bottom: 8px; margin-top: 22px; letter-spacing: -0.3px;
+  }
+  .notes-overlay h3:first-of-type { margin-top: 0; }
+  .notes-overlay p { color: var(--text-secondary); margin: 0 0 10px; }
+  .notes-overlay .pill {
+    display: inline-block; background: var(--bg-cream-deep);
+    padding: 3px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 500; margin: 0 0 12px;
+  }
+
+  /* Responsive */
+  @media (max-width: 880px) {
+    .hero, .root, .clinical, .split { grid-template-columns: 1fr; }
+    .trust-strip { grid-template-columns: repeat(3, 1fr); }
+    .sbw-grid, .mfo-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .fitcheck-grid { grid-template-columns: 1fr; }
+    .nav-left, .nav-right input { display: none; }
+    .top-bar { font-size: 10px; gap: 10px; }
+    .top-bar .sep { display: none; }
+    .split-content { padding: 40px 24px; }
+    .final-cta h2 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<button class="notes-toggle" onclick="document.querySelector('.notes-overlay').classList.toggle('open')">📋 Design notes</button>
+
+<aside class="notes-overlay">
+  <h3>Read me first</h3>
+  <p>This is a directional mockup for the FasciaFloat product page — built to spark a team discussion, not to ship as-is. Image blocks are color-washed placeholders with shot briefs labeled inside; replace with real product/lifestyle photography.</p>
+
+  <h3>Palette — matched to the live homepage</h3>
+  <p>After auditing the live GoMFO homepage, the palette is now four colors doing real work, not seven:</p>
+  <p><b>Warm charcoal</b> (#2a2520) for text and CTAs — replaces pure black so everything feels of-a-piece with the warm cream backgrounds. <b>Brand orange</b> (#d9482a) as the single hero accent — used for eyebrow labels, icons, stat numbers, and accent lines. Matches the homepage. <b>Warm off-white</b> in three steps for surfaces — closer to the homepage's soft eggshell than the heavier cream I had before. <b>Forest green</b> reserved strictly for safety signals — HSA pill, the "good fit" column. Used anywhere else, it dilutes meaning.</p>
+
+  <h3>No more dark "clinical mechanism" section</h3>
+  <p>The original v1 had a dark "Three things FasciaFloat does" section that read like an infomercial. The homepage has zero dark sections — the whole brand is light, environmental, and warm. The clinical mechanism now lives as a light editorial section with serif numerals and hairline dividers — feels like a New York Times explainer, not a sales page. The only dark moment on the page is now the lifestyle photography in the pain story, which mirrors the homepage's hero treatment.</p>
+
+  <h3>The order-flow change</h3>
+  <span class="pill">Highest-impact change</span>
+  <p>The current page asks for Gender + Size + Height + Weight + Year of Birth + Quantity as a single vertical form. That announces its own length and reads as paperwork. The mockup shows three moves to fix it:</p>
+  <p><b>1. Visible 3-step progress</b> — "1. Size · 2. Scan · 3. Checkout" reframes the order as easy and short, not a form.</p>
+  <p><b>2. The scan absorbs the fit data</b> — Height/weight/birth year get captured during the scan flow itself, so they never appear as form fields. The user just picks size and gender, then taps Scan.</p>
+  <p><b>3. Manual-entry escape hatch is collapsed</b> — Power users who already know their measurements can expand it. Everyone else takes the scan path.</p>
+
+  <h3>The scan is the hero</h3>
+  <p>On the live page, FootID is a small step buried after gender. It's actually the single thing that separates GoMFO from every other orthotic on the market. Promoting it to a gold-bordered "next step" card is the conversion move.</p>
+
+  <h3>Dr. Root gets a full section</h3>
+  <p>"Built on Dr. Root's 1959 orthotic science" is a one-liner on the live page that 99% of visitors skim past. It's the strongest authority claim on the site — every functional orthotic on Earth traces back to his work. The story sells: ancient science + modern delivery.</p>
+
+  <h3>"Is this for you?" — the trust move</h3>
+  <p>A right-fit column and a "see a podiatrist first" column. Telling some buyers <i>not</i> to buy is the highest-trust move on the page. It also reduces refund/swap rates because self-selected buyers fit better.</p>
+
+  <h3>Things deliberately NOT included</h3>
+  <p>No countdown timers, "only 3 left," subscribe-and-save, or aggressive bundle upsells. At $129 for a custom medical device, those tactics would actively destroy trust. Kept: the things that <i>build</i> trust at this price point — guarantee, clinical oversight, founder heritage, transparent fit-check.</p>
+
+  <h3>Needs your team's input</h3>
+  <p>Placeholder reviews (Jamie M., Reggie T., Sara C.) and the "10 days of break-in" detail are invented. Swap in real customer voices and real expectation-setting copy. Authenticity matters more here than polish.</p>
+
+  <p style="margin-top:24px; font-size: 11px; color: var(--text-tertiary);">Toggle this panel anytime with the button up top.</p>
+</aside>
+
+<div class="page-wrap">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <span><i class="ti ti-stethoscope"></i>Medically reviewed before every order</span>
+    <span class="sep">·</span>
+    <span><i class="ti ti-shield-check"></i>60-day fit guarantee</span>
+    <span class="sep">·</span>
+    <span><i class="ti ti-heart"></i>HSA / FSA eligible</span>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-left">
+      <span>Products <i class="ti ti-chevron-down" style="font-size:11px"></i></span>
+      <span>Conditions <i class="ti ti-chevron-down" style="font-size:11px"></i></span>
+      <span>How it works</span>
+      <span>For doctors</span>
+    </div>
+    <div class="logo">GoMFO</div>
+    <div class="nav-right">
+      <input type="text" placeholder="Search products...">
+      <i class="ti ti-user"></i>
+      <i class="ti ti-shopping-bag"></i>
+    </div>
+  </nav>
+
+  <!-- BREADCRUMB -->
+  <div class="crumb">Home  /  Conditions  /  Plantar fasciitis  /  FasciaFloat™</div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <!-- Gallery -->
+    <div>
+      <div class="gallery-main img-placeholder dark">
+        <span>[ HERO PRODUCT SHOT<br>FasciaFloat orthotic pair, dark studio bg, 3/4 angle ]</span>
+        <div class="badge-top"><i class="ti ti-certificate"></i> Dr. Root's 1959 science</div>
+        <div class="badge-bottom"><i class="ti ti-360-view"></i> 360° view</div>
+      </div>
+      <div class="gallery-thumbs">
+        <div class="thumb active" style="background:#2a2520">main</div>
+        <div class="thumb" style="background:linear-gradient(135deg,#c4a584,#8a6e52)">in hand</div>
+        <div class="thumb" style="background:linear-gradient(135deg,#6b8470,#4a5e4f)">in shoe</div>
+        <div class="thumb" style="background:linear-gradient(135deg,#e8dcc4,#c4b394); color:rgba(0,0,0,0.5)">underside</div>
+        <div class="thumb" style="background:#2a2520; color:white; font-size:16px"><i class="ti ti-player-play"></i></div>
+      </div>
+    </div>
+
+    <!-- Buy Box -->
+    <div>
+      <div class="buy-meta">
+        <span class="eyebrow" style="color:var(--clay)">FOR PLANTAR FASCIITIS</span>
+        <span class="sep">·</span>
+        <span class="meta-customers">25,000+ customers treated</span>
+      </div>
+      <h1 class="buy-title">FasciaFloat™</h1>
+      <p class="buy-sub">A bespoke orthotic for your foot, your weight, your stride — built from a 2-minute phone scan.</p>
+
+      <div class="price-row">
+        <span class="price">$129</span>
+        <span class="price-sub">USD · per pair</span>
+      </div>
+      <div class="price-meta">
+        <span class="pill-hsa"><i class="ti ti-heart-handshake"></i> HSA / FSA eligible</span>
+        <span class="note">Pre-tax dollars</span>
+      </div>
+
+      <!-- 3-step progress -->
+      <div class="progress">
+        <span class="chip active">1. Size</span>
+        <span class="chip next">2. Scan</span>
+        <span class="chip next">3. Checkout</span>
+      </div>
+
+      <!-- Gender + Size -->
+      <div class="form-section">
+        <div class="gender-grid">
+          <div class="gender-opt selected"><i class="ti ti-mars"></i>Men's</div>
+          <div class="gender-opt"><i class="ti ti-venus"></i>Women's</div>
+        </div>
+
+        <div class="form-label-row">
+          <span class="form-label">US SIZE</span>
+          <span class="form-link">Size guide</span>
+        </div>
+        <div class="size-grid">
+          <div class="size-opt">8</div>
+          <div class="size-opt">8.5</div>
+          <div class="size-opt">9</div>
+          <div class="size-opt selected">9.5</div>
+          <div class="size-opt">10</div>
+          <div class="size-opt more">+10</div>
+        </div>
+      </div>
+
+      <!-- THE SCAN -->
+      <div class="scan-box">
+        <span class="scan-box-label">NEXT — 2 MIN</span>
+        <div class="scan-row">
+          <div class="scan-phones">
+            <div class="scan-phone"></div>
+            <div class="scan-phone"></div>
+          </div>
+          <div class="scan-text">
+            <div class="scan-title">FootID™ AI scan</div>
+            <div class="scan-desc">Two phone photos capture your arch, length, and pressure points — plus your fit details along the way.</div>
+          </div>
+        </div>
+        <button class="scan-btn"><i class="ti ti-scan"></i>Scan your feet & add to cart</button>
+        <div class="scan-footnote">Height, weight, and birth year captured during scan — no extra form.</div>
+      </div>
+
+      <!-- Escape hatch -->
+      <div class="escape">
+        <span class="escape-text">Already know your fit details? <u>Enter manually</u></span>
+        <i class="ti ti-chevron-down"></i>
+      </div>
+
+      <!-- Micro trust -->
+      <div class="micro-trust">
+        <span><i class="ti ti-shield-check"></i>60-day guarantee</span>
+        <span><i class="ti ti-stethoscope"></i>Clinically reviewed</span>
+        <span><i class="ti ti-arrows-exchange"></i>Free condition swap</span>
+      </div>
+
+      <div class="delivery">
+        <i class="ti ti-truck-delivery"></i>Receive by <b>Tue Jun 9 – Thu Jun 11</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="trust-strip">
+    <div class="trust-item"><i class="ti ti-microscope"></i><div class="label">Clinically designed</div><div class="sub">Dr. Root's 1959 science</div></div>
+    <div class="trust-item"><i class="ti ti-users"></i><div class="label">25,000+</div><div class="sub">Customers treated</div></div>
+    <div class="trust-item"><i class="ti ti-shield-check"></i><div class="label">60-day</div><div class="sub">Fit guarantee</div></div>
+    <div class="trust-item"><i class="ti ti-stethoscope"></i><div class="label">Podiatrist reviewed</div><div class="sub">Every order</div></div>
+    <div class="trust-item"><i class="ti ti-hammer"></i><div class="label">Made on demand</div><div class="sub">Bespoke, handcrafted</div></div>
+    <div class="trust-item"><i class="ti ti-truck"></i><div class="label">2–6 days</div><div class="sub">After medical review</div></div>
+  </section>
+
+  <!-- PAIN STORY -->
+  <section class="split">
+    <div class="split-img-warm">
+      <div class="caption">First steps, 6:47am</div>
+      <div class="placeholder-text">[ LIFESTYLE: low-light bedroom, dawn,<br>feet on dark hardwood floor, intimate ]</div>
+    </div>
+    <div class="split-content">
+      <div>
+        <span class="eyebrow">FIRST STEP, WORST STEP</span>
+        <h2>It's the swing of your legs out of bed, and the dread of that first contact.</h2>
+        <p>Plantar fasciitis isn't a sudden injury — it's an overload. The tissue running from your heel to your toes has been quietly tightening for months. By the time it hurts, the fascia is inflamed where it attaches to your heel bone. <b>The fix isn't rest. It's load redistribution.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCAN BUILD WALK -->
+  <section class="sbw">
+    <div class="section-head">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>Scan. Build. Walk.</h2>
+      <p>Three steps from prescription to relief — without leaving your home.</p>
+    </div>
+    <div class="sbw-grid">
+      <div class="sbw-card">
+        <div class="sbw-img scan">
+          <span class="sbw-step">STEP 01</span>
+          <span>[ Phone over bare foot,<br>scan animation overlay ]</span>
+        </div>
+        <div class="sbw-body">
+          <h3>You scan</h3>
+          <p>Two phone photos. FootID™ AI maps your arch, length, and pressure distribution in 90 seconds.</p>
+          <div class="sbw-meta"><i class="ti ti-clock"></i>2 minutes</div>
+        </div>
+      </div>
+      <div class="sbw-card">
+        <div class="sbw-img build">
+          <span class="sbw-step">STEP 02</span>
+          <span>[ Craftsperson hands shaping<br>an orthotic, workshop light ]</span>
+        </div>
+        <div class="sbw-body">
+          <h3>We build</h3>
+          <p>A podiatrist reviews your scan. Your orthotic is handcrafted on demand — precision-fit to your condition and gait.</p>
+          <div class="sbw-meta"><i class="ti ti-stethoscope"></i>Medically reviewed</div>
+        </div>
+      </div>
+      <div class="sbw-card">
+        <div class="sbw-img walk">
+          <span class="sbw-step">STEP 03</span>
+          <span>[ Person walking outdoors,<br>shot from knee down, golden hour ]</span>
+        </div>
+        <div class="sbw-body">
+          <h3>You walk</h3>
+          <p>Trim to fit, break in gradually. Most patients notice meaningful improvement within 1–2 weeks.</p>
+          <div class="sbw-meta"><i class="ti ti-walk"></i>1–2 weeks to relief</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DR ROOT -->
+  <section class="root">
+    <div class="root-img">
+      <span>[ ARCHIVAL: Dr. Merton Root portrait,<br>1959, sepia treatment ]</span>
+      <div class="root-caption">Dr. Merton Root, c. 1959</div>
+    </div>
+    <div class="root-content">
+      <span class="eyebrow">66 YEARS OF FOOT SCIENCE</span>
+      <h2>The orthotic science that came out of a 1959 clinic — refined for your phone.</h2>
+      <p>In 1959, Dr. Merton Root developed the biomechanical model still taught in podiatry schools today. Every functional orthotic on the planet traces back to his work. The catch: getting one used to mean a $400 mold and a six-week wait.</p>
+      <p>FasciaFloat takes Root's framework and pairs it with AI scanning, on-demand craftsmanship, and physician oversight — so the same orthotic principles your podiatrist uses are accessible in two phone photos.</p>
+      <div class="root-stats">
+        <div class="root-stat"><div class="num">1959</div><div class="lbl">Root biomechanical model</div></div>
+        <div class="root-stat"><div class="num">25k+</div><div class="lbl">Patients fitted</div></div>
+        <div class="root-stat"><div class="num">$400+</div><div class="lbl">Saved vs. in-clinic mold</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLINICAL MECHANISM -->
+  <section class="clinical">
+    <div>
+      <span class="eyebrow">THE CLINICAL MECHANISM</span>
+      <h2>Three things FasciaFloat does that a generic insole can't.</h2>
+      <p class="lead">A drugstore insole adds cushion. FasciaFloat redistributes load. Different problem, different solution.</p>
+      <div class="clinical-diagram">
+        <span>[ ANATOMICAL DIAGRAM: foot side-profile<br>with three color-coded pressure zones ]</span>
+      </div>
+    </div>
+    <div class="clinical-list">
+      <div class="clinical-item">
+        <div class="clinical-num">1</div>
+        <div>
+          <h4>Unloads the heel</h4>
+          <p>A contoured deep heel cup cradles your calcaneal fat pad, taking pressure off the inflamed fascia attachment point.</p>
+        </div>
+      </div>
+      <div class="clinical-item">
+        <div class="clinical-num">2</div>
+        <div>
+          <h4>Supports the arch dynamically</h4>
+          <p>A semi-rigid arch platform prevents fascial elongation during gait — the repetitive micro-stretch that re-injures the tissue every step.</p>
+        </div>
+      </div>
+      <div class="clinical-item">
+        <div class="clinical-num">3</div>
+        <div>
+          <h4>Fits your shoes, not just our shoes</h4>
+          <p>Designed for any shoe with a removable insole — sneakers, work boots, dress shoes. The orthotic goes where your feet go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MFO DIFFERENCE -->
+  <section class="mfo">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--clay)">THE MFO DIFFERENCE</span>
+      <h2>Why every order goes through us, not a warehouse.</h2>
+    </div>
+    <div class="mfo-grid">
+      <div class="mfo-card">
+        <i class="ti ti-shield-check"></i>
+        <div class="lbl">60-day fit + comfort</div>
+        <p>Doesn't fit? We remake it free within 60 days — or refund you in full.</p>
+      </div>
+      <div class="mfo-card">
+        <i class="ti ti-arrows-exchange"></i>
+        <div class="lbl">Right-condition swap</div>
+        <p>Picked the wrong device? We swap once free within 60 days after a symptom check.</p>
+      </div>
+      <div class="mfo-card">
+        <i class="ti ti-stethoscope"></i>
+        <div class="lbl">Medical oversight</div>
+        <p>Every order is clinically reviewed before fulfillment. Red flags pause shipping.</p>
+      </div>
+      <div class="mfo-card">
+        <i class="ti ti-hammer"></i>
+        <div class="lbl">Made bespoke</div>
+        <p>Handcrafted on demand. No mass inventory. Precision and care, every pair.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIT CHECK -->
+  <section class="fitcheck">
+    <div class="section-head">
+      <span class="eyebrow">IS THIS FOR YOU?</span>
+      <h2>We'd rather you skip it than buy the wrong device.</h2>
+    </div>
+    <div class="fitcheck-grid">
+      <div class="fitcheck-card good">
+        <div class="head">✓ Right fit if you have</div>
+        <div class="fitcheck-list">
+          <div class="fitcheck-item"><i class="ti ti-check"></i><span>Sharp heel pain on first morning steps</span></div>
+          <div class="fitcheck-item"><i class="ti ti-check"></i><span>Pain after standing or sitting for long periods</span></div>
+          <div class="fitcheck-item"><i class="ti ti-check"></i><span>Aching arch or stiffness running heel to toe</span></div>
+          <div class="fitcheck-item"><i class="ti ti-check"></i><span>Tried drugstore insoles, gotten no relief</span></div>
+        </div>
+      </div>
+      <div class="fitcheck-card warn">
+        <div class="head">→ See a podiatrist first if</div>
+        <div class="fitcheck-list">
+          <div class="fitcheck-item"><i class="ti ti-arrow-right"></i><span>Pain is from a recent injury or fall</span></div>
+          <div class="fitcheck-item"><i class="ti ti-arrow-right"></i><span>Swelling, numbness, or visible deformity</span></div>
+          <div class="fitcheck-item"><i class="ti ti-arrow-right"></i><span>You have diabetes or peripheral neuropathy</span></div>
+          <div class="fitcheck-item"><i class="ti ti-arrow-right"></i><span>Pain hasn't improved after 6+ months of self-care</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="quiz-link">Not sure? <u>Take our 90-second condition quiz →</u></div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="reviews">
+    <div class="section-head">
+      <span class="eyebrow">EARLY EXPERIENCES</span>
+      <h2>Real feedback from real feet.</h2>
+      <p>FasciaFloat reviews are just starting to come in — here's what early customers across our line have said.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"The scan was the part I didn't believe would work."</div>
+        <p class="review-body">Two photos, and the orthotic fits better than the $350 custom pair my podiatrist made me three years ago.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#c4a584,#8a6e52)">JM</div>
+          <span class="review-name">Jamie M. · Verified buyer</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"Knowing a podiatrist signed off mattered."</div>
+        <p class="review-body">I almost bought a generic insole on Amazon. The fact that this is medically reviewed before shipping was the trust signal I needed.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#6b8470,#4a5e4f)">RT</div>
+          <span class="review-name">Reggie T. · Verified buyer</span>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-quote">"Walked my dog pain-free for the first time in a year."</div>
+        <p class="review-body">Took about 10 days of break-in. Worth every second. I keep telling friends about the phone scan because it sounds made up.</p>
+        <div class="review-author">
+          <div class="review-avatar" style="background:linear-gradient(135deg,#b5685c,#7a3f37)">SC</div>
+          <span class="review-name">Sara C. · Verified buyer</span>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta">
+      <button>Read all 25,000+ store reviews →</button>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="section-head">
+      <span class="eyebrow">QUESTIONS WE GET</span>
+      <h2>Honest answers.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">
+          <span class="q">How accurate is a phone scan vs. a podiatrist's mold?</span>
+          <i class="ti ti-minus"></i>
+        </div>
+        <div class="faq-a">FootID™ captures the same dimensional data — arch height, foot length, forefoot width, pressure points — that a podiatrist measures from a foam impression. The difference is speed and cost, not precision. A licensed physician reviews every scan before your orthotic is built.</div>
+      </div>
+      <div class="faq-item"><div class="faq-q"><span class="q">Will it fit in my regular sneakers?</span><i class="ti ti-plus"></i></div></div>
+      <div class="faq-item"><div class="faq-q"><span class="q">What if it doesn't fit when it arrives?</span><i class="ti ti-plus"></i></div></div>
+      <div class="faq-item"><div class="faq-q"><span class="q">Is FasciaFloat HSA/FSA reimbursable?</span><i class="ti ti-plus"></i></div></div>
+      <div class="faq-item"><div class="faq-q"><span class="q">How long do they last?</span><i class="ti ti-plus"></i></div></div>
+      <div class="faq-item"><div class="faq-q"><span class="q">What if I picked the wrong condition?</span><i class="ti ti-plus"></i></div></div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <i class="ti ti-shield-check"></i>
+    <div><span class="eyebrow">60-DAY FIT + COMFORT GUARANTEE</span></div>
+    <h2>Wear them for 60 days.<br>If they don't fit, we remake them. Or refund you.</h2>
+    <p>Custom-made means we get one shot at your foot. If we miss — even by a millimeter, even on day 59 — we make it right. No restocking fee, no shipping cost, no fight.</p>
+    <button><i class="ti ti-scan"></i>START YOUR SCAN — $129</button>
+    <div class="note">HSA/FSA eligible · Medically reviewed · Ships in 2–6 days</div>
+  </section>
+
+  <!-- STICKY BAR -->
+  <div class="sticky">
+    <div class="sticky-left">
+      <div class="sticky-img"></div>
+      <div>
+        <div class="sticky-name">FasciaFloat™ · Mens 9.5</div>
+        <div class="sticky-meta">$129 · HSA/FSA eligible</div>
+      </div>
+    </div>
+    <button><i class="ti ti-scan"></i>Scan & add to cart →</button>
+  </div>
+
+</div>
+
+</body>
+</html>
